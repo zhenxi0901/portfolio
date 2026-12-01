@@ -206,7 +206,7 @@ jobs:
       # What is in the image, and proof of where it was built. Attestations on a public repository are
       # public, so the subject is named without the registry path; the digest is what binds it.
       - name: SBOM of the tested image
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: portfolio:${{ github.sha }}
           format: spdx-json
