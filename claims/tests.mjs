@@ -25,6 +25,14 @@ async function pull(world, ref) {
   return pr;
 }
 const mine = (world, pr) => pr.user.login === world.owner;
+/** Mine, merged on the day the site says, with as many lines and files as it says. */
+async function mergedAsSaid(world, f) {
+  const pr = await pull(world, f.pr);
+  return {
+    holds: mine(world, pr) && Boolean(pr.merged_at) && day(pr.merged_at) === f.merged && pr.additions === f.lines && pr.changed_files === f.files,
+    saw: `${f.pr} is by ${pr.user.login}, ${pr.merged_at ? `merged on ${day(pr.merged_at)}` : "not merged"}: ${number(pr.additions)} lines added in ${pr.changed_files} files.`,
+  };
+}
 const stepsOf = async (world, run) => {
   const answer = await world.github(`/repos/${world.repo}/actions/runs/${run}/jobs?per_page=100`);
   return answer?.jobs ?? null;
@@ -211,20 +219,9 @@ export const tests = {
     };
   },
 
-  async apptainer(world, f) {
-    const pr = await pull(world, f.pr);
-    return {
-      holds: mine(world, pr) && Boolean(pr.merged_at) && day(pr.merged_at) === f.merged && pr.additions === f.lines && pr.changed_files === f.files,
-      saw: `${f.pr} is by ${pr.user.login}, ${pr.merged_at ? `merged on ${day(pr.merged_at)}` : "not merged"}: ${number(pr.additions)} lines added in ${pr.changed_files} files.`,
-    };
-  },
+  apptainer: mergedAsSaid,
 
-  /** Says "open and in review, not merged", so it stops holding the day it merges. */
-  async plugins(world, f) {
-    const pr = await pull(world, f.pr);
-    const state = pr.merged_at ? `merged on ${day(pr.merged_at)}` : pr.draft ? "a draft" : pr.state;
-    return { holds: mine(world, pr) && pr.state === "open" && !pr.draft, saw: `${f.pr} is by ${pr.user.login} and is ${state}.` };
-  },
+  plugins: mergedAsSaid,
 
   async iccv(world, f) {
     const page = await world.page(f.paper);

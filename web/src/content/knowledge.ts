@@ -206,7 +206,9 @@ export function buildKnowledge(): Fact[] {
       `On NSCC's ASPIRE 2A supercomputer, the agent, its sandbox and Qwen3-4B served by SGLang ran in one batch job on the same A100 node. ` +
       `The harness and the sandbox are Apptainer (Singularity) instances with a fake root, and the bridge is a process beside them; the run has its own user and network namespace through slirp4netns, ` +
       `so other users of a shared node cannot reach it; and because the cluster has no cgroup per container, CPU and memory are measured from /proc. ` +
-      `One hang traced to a fake-root daemon per command, fixed with one per instance. Portable agent plugins (skills and MCP servers) are in review next.`,
+      `One hang traced to a fake-root daemon per command, fixed with one per instance. ` +
+      `Portable agent plugins (skills and MCP servers) that work in both of ARIES's agent harnesses followed, merged on ${fyp.plugins.merged}: ` +
+      `${fyp.plugins.lines.toLocaleString("en-US")} lines across ${fyp.plugins.files} files.`,
   });
 
   facts.push({

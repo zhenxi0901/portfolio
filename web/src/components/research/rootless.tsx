@@ -94,7 +94,7 @@ export function Rootless() {
           The pull request <ArrowUpRight size={14} />
         </a>
         <a href={fyp.plugins.pr} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-ink-2 underline underline-offset-4 hover:text-ink">
-          In review next: portable agent plugins <ArrowUpRight size={14} />
+          Merged next: portable agent plugins <ArrowUpRight size={14} />
         </a>
       </div>
     </figure>

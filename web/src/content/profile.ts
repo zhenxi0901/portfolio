@@ -442,8 +442,13 @@ export const fyp = {
     lines: 6678,
     files: 46,
   },
-  // hyscale-lab/ARIES#96, open and in review as of 11 Nov 2026.
-  plugins: { pr: "https://github.com/hyscale-lab/ARIES/pull/96" },
+  // hyscale-lab/ARIES#96, merged 10 Dec 2026.
+  plugins: {
+    pr: "https://github.com/hyscale-lab/ARIES/pull/96",
+    merged: "10 Dec 2026",
+    lines: 3240,
+    files: 43,
+  },
 } as const;
 
 export const publication = {

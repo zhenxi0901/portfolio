@@ -188,11 +188,11 @@ export const claimGroups: ClaimGroup[] = [
       },
       {
         id: "plugins",
-        facts: { pr: "hyscale-lab/ARIES#96" },
+        facts: { pr: "hyscale-lab/ARIES#96", lines: fyp.plugins.lines, files: fyp.plugins.files, merged: fyp.plugins.merged },
         claim: "Portable plugins (skills and MCP servers) that work in both of ARIES's agent harnesses.",
         seen: { label: "Research", href: "/research" },
         kind: "public",
-        proof: "Open and in review, not merged. Listed here so the site does not imply otherwise.",
+        proof: `Merged upstream on ${fyp.plugins.merged}: ${fyp.plugins.lines.toLocaleString("en-GB")} lines across ${fyp.plugins.files} files.`,
         links: [{ label: "ARIES #96", href: fyp.plugins.pr }],
       },
       {

@@ -160,9 +160,12 @@ test("pull requests are checked for their author, and for what became of them", 
   assert.equal((await realTests.apptainer(world({}), facts)).holds, true);
   assert.equal((await realTests.apptainer(world({ additions: 1 }), facts)).holds, false);
   assert.equal((await realTests.apptainer(world({ user: { login: "someone" } }), facts)).holds, false);
-  // "Open and in review" stops being true the day it merges.
-  assert.equal((await realTests.plugins(world({ state: "open", merged_at: null }), facts)).holds, true);
-  assert.equal((await realTests.plugins(world({}), facts)).holds, false);
+  // Not merged yet, or merged on another day than the site says.
+  assert.equal((await realTests.apptainer(world({ state: "open", merged_at: null }), facts)).holds, false);
+  assert.equal((await realTests.apptainer(world({ merged_at: "2026-11-12T04:03:44Z" }), facts)).holds, false);
+  // The plugins are tested the same way.
+  assert.equal((await realTests.plugins(world({}), facts)).holds, true);
+  assert.equal((await realTests.plugins(world({ state: "open", merged_at: null }), facts)).holds, false);
 });
 
 test("the results fit in the annotations a runner keeps, and can be put back together", () => {
