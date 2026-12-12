@@ -24,7 +24,7 @@ const REPO = "https://github.com/zhenxi0901/portfolio";
 
 const watches = [
   { what: "Availability", how: "Google Cloud uptime checks on /api/health every minute from Singapore, Belgium and Oregon. They are the SLO above.", href: null },
-  { what: "Every image", how: "Built once, then tested as it is: the whole site in a real browser, Lighthouse on a page of every kind, a smoke test and a scan for critical vulnerabilities. Only an image that passes is published.", href: `${REPO}/actions/workflows/ci.yml` },
+  { what: "Every image", how: "Built once, then tested as it is: the whole site in a real browser, Lighthouse on a page of every kind, a smoke test, a scan for critical vulnerabilities, and Go's own check of the server against every known vulnerability in its Go and its modules. Only an image that passes is published.", href: `${REPO}/actions/workflows/ci.yml` },
   { what: "Every release", how: "Smoke-tested at its own URL before it takes traffic, again after, and rolled back on its own if that fails.", href: `${REPO}/actions/workflows/deploy.yml` },
   { what: "Claims", how: "Every claim on the evidence page that can be checked from outside has a test. A workflow runs them against the live site after each deploy and several times a day, and one claim that is false on purpose has to fail.", href: `${REPO}/actions/workflows/claims.yml` },
   { what: "Contact messages", how: "Cloud Run's logs are searched for any message that could not be delivered, each search picking up where the last one stopped. It is scheduled hourly; GitHub has been starting it about every four hours.", href: `${REPO}/actions/workflows/synthetic.yml` },
