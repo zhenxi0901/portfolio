@@ -8,8 +8,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.1",
-    "@types/node": "24.19.4",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
     "typescript": "5.9.3"
   }
 }
